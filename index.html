@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#EBEDF1">
 <title>Elite NRG Pay Scale</title>
-<link rel="icon" href="logo.png">
+<link rel="icon" href="data:,">
 <style>
   :root { --bg: #EBEDF1; --ink: #1f3d5c; --muted: #7b8798; --accent: #7cb518; }
   * { box-sizing: border-box; }
@@ -88,16 +88,16 @@
 </head>
 <body>
 <header>
-  <img class="logo" src="logo.png" alt="Elite NRG">
+  <img class="logo" data-b64="logo.png" alt="Elite NRG">
   <h1>Elite NRG Pay Scale</h1>
 </header>
 
 <main class="stage">
   <div class="track" id="track" tabindex="0" aria-label="Pay scale sheets. Swipe left or right, or use arrow keys.">
-    <section class="slide" aria-label="Setter"><img src="1-setter.png" alt="Setter Pay scale" width="2160" height="2700"></section>
-    <section class="slide" aria-label="Closer"><img src="2-closer.png" alt="Closer Pay scale" width="2160" height="2700" loading="lazy"></section>
-    <section class="slide" aria-label="Blitz"><img src="3-blitz.png" alt="Blitz Pay scale" width="2160" height="2700" loading="lazy"></section>
-    <section class="slide" aria-label="Self Gen"><img src="4-selfgen.png" alt="Self Gen Pay scale" width="2160" height="2700" loading="lazy"></section>
+    <section class="slide" aria-label="Setter"><img data-b64="1-setter.png" alt="Setter Pay scale" width="2160" height="2700"></section>
+    <section class="slide" aria-label="Closer"><img data-b64="2-closer.png" alt="Closer Pay scale" width="2160" height="2700" loading="lazy"></section>
+    <section class="slide" aria-label="Blitz"><img data-b64="3-blitz.png" alt="Blitz Pay scale" width="2160" height="2700" loading="lazy"></section>
+    <section class="slide" aria-label="Self Gen"><img data-b64="4-selfgen.png" alt="Self Gen Pay scale" width="2160" height="2700" loading="lazy"></section>
   </div>
   <button class="nav prev" id="prev" aria-label="Previous pay scale">&#8249;</button>
   <button class="nav next" id="next" aria-label="Next pay scale">&#8250;</button>
@@ -175,6 +175,21 @@
   next.addEventListener("click", function () { go(current + 1); });
 
   render();
+})();
+</script>
+<script>
+(function () {
+  var cache = {};
+  function load(path) {
+    if (!cache[path]) cache[path] = fetch(path).then(function (r) { return r.text(); }).then(function (t) {
+      t = t.trim();
+      return t.indexOf("iVBOR") === 0 ? "data:image/png;base64," + t : path;
+    });
+    return cache[path];
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("img[data-b64]"), function (img) {
+    load(img.getAttribute("data-b64")).then(function (u) { img.src = u; });
+  });
 })();
 </script>
 </body>
